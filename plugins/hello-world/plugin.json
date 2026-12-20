@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "hello-world",
+  "displayName": "Hello World",
+  "version": "0.1.0",
+  "description": "Minimal starter plugin demonstrating the Agent Plugins v1.1.0 portable package layout.",
+  "author": {
+    "name": "m4tice",
+    "url": "https://github.com/m4tice"
+  },
+  "repository": "https://github.com/m4tice/m4tice-agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["starter", "example", "agent-plugins"]
+}
