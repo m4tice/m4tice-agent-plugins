@@ -2,6 +2,91 @@
 
 A multi-plugin monorepo of portable AI agent plugins conforming to the [Agent Plugins Specification v1.1.0](https://agent-plugins.org/specification).
 
+## Using This Marketplace in VS Code
+
+### Prerequisites
+
+- Install [VS Code](https://code.visualstudio.com/) with GitHub Copilot signed in.
+- Enable agent plugin support in VS Code Settings:
+  ```json
+  {
+    "chat.plugins.enabled": true
+  }
+  ```
+
+### Option 1: One-Click Deep Link
+
+Register this repository as a plugin marketplace directly in VS Code:
+
+- [Add Marketplace in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Fadd-marketplace%3Fref%3Dm4tice%252Fm4tice-agent-plugins)
+- [Add Marketplace in VS Code Insiders](https://vscode.dev/redirect?url=vscode-insiders%3A%2F%2Fchat-plugin%2Fadd-marketplace%3Fref%3Dm4tice%252Fm4tice-agent-plugins)
+
+VS Code will prompt you to confirm adding the marketplace. Adding a marketplace makes its plugins discoverable without installing them automatically.
+
+### Option 2: Agent Customizations Editor (UI)
+
+1. Open the Agent Customizations editor via Command Palette (**Chat: Open Customizations**) or the **Open Customizations** button in the Chat view title bar.
+2. Select **Browse**, open the source menu, and choose **Configure Marketplaces**.
+3. Select **Add Marketplace** and enter:
+   ```text
+   m4tice/m4tice-agent-plugins
+   ```
+   *(Full HTTPS URL `https://github.com/m4tice/m4tice-agent-plugins.git`, SSH remote `git@github.com:m4tice/m4tice-agent-plugins.git`, or a `file:///` URI to a local clone also work.)*
+4. Return to **Browse**, choose this marketplace from the source menu, and select **Install** on any plugin you want to use.
+
+### Option 3: VS Code `settings.json`
+
+Add this repository to `chat.plugins.marketplaces` in your User or Workspace `settings.json`:
+
+```json
+{
+  "chat.plugins.enabled": true,
+  "chat.plugins.marketplaces": [
+    "m4tice/m4tice-agent-plugins"
+  ]
+}
+```
+
+For reproducible installations, append `#<branch|tag|40-char-commit-sha>` (for example, `m4tice/m4tice-agent-plugins#main`).
+
+### Option 4: Chat `/plugin` Command
+
+In a Copilot chat session, register and browse the marketplace using slash commands:
+
+```text
+/plugin marketplace add m4tice/m4tice-agent-plugins
+/plugin marketplace browse m4tice-agent-plugins
+```
+
+### Option 5: Share Marketplace with a Team Workspace
+
+To recommend this marketplace for everyone working in a repository, add it to `.github/copilot/settings.json` (or `.claude/settings.json`):
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "m4tice-agent-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "m4tice/m4tice-agent-plugins"
+      }
+    }
+  }
+}
+```
+
+### Testing a Local Plugin Directory in VS Code
+
+When developing a plugin from a local clone of this repo, register the plugin folder directly via `chat.pluginLocations` in `settings.json`:
+
+```json
+{
+  "chat.pluginLocations": {
+    "/path/to/m4tice-agent-plugins/plugins/hello-world": true
+  }
+}
+```
+
 ## Repository Structure
 
 Each subdirectory under `plugins/` is an independent, self-contained Agent Plugin that can be copied, distributed, or installed on its own without referencing files outside its plugin root.
