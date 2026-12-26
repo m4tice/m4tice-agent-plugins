@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "m4tice-template",
+  "displayName": "m4tice Plugin Template",
+  "version": "0.1.0",
+  "description": "Reference Agent Plugins v1.1.0 template showcasing multiple skills, custom agents, scripts, and MCP servers.",
+  "author": {
+    "name": "m4tice",
+    "url": "https://github.com/m4tice"
+  },
+  "homepage": "https://github.com/m4tice/m4tice-agent-plugins/tree/main/m4tice-template",
+  "repository": "https://github.com/m4tice/m4tice-agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["template", "starter", "agent-plugins", "skills", "agents", "mcp"]
+}

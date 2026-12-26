@@ -1,0 +1,34 @@
+{
+  "name": "m4tice-agent-plugins",
+  "metadata": {
+    "description": "Portable AI agent plugins conforming to the Agent Plugins v1.1.0 specification.",
+    "version": "0.1.0"
+  },
+  "owner": {
+    "name": "m4tice",
+    "url": "https://github.com/m4tice"
+  },
+  "plugins": [
+    {
+      "name": "m4tice-template",
+      "source": "./m4tice-template",
+      "description": "Reference Agent Plugins v1.1.0 template showcasing multiple skills, custom agents, scripts, and MCP servers.",
+      "version": "0.1.0",
+      "author": {
+        "name": "m4tice",
+        "url": "https://github.com/m4tice"
+      },
+      "homepage": "https://github.com/m4tice/m4tice-agent-plugins/tree/main/m4tice-template",
+      "repository": "https://github.com/m4tice/m4tice-agent-plugins",
+      "license": "Apache-2.0",
+      "keywords": [
+        "template",
+        "starter",
+        "agent-plugins",
+        "skills",
+        "agents",
+        "mcp"
+      ]
+    }
+  ]
+}

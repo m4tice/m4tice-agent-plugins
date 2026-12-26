@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "template-local": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["${PLUGIN_ROOT}/scripts/local_mcp_server.py"],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "TEMPLATE_LOG_LEVEL": "INFO"
+      }
+    },
+    "template-remote": {
+      "type": "streamable-http",
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Accept": "application/json"
+      }
+    }
+  }
+}

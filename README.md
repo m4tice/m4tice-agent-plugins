@@ -82,36 +82,51 @@ When developing a plugin from a local clone of this repo, register the plugin fo
 ```json
 {
   "chat.pluginLocations": {
-    "/path/to/m4tice-agent-plugins/plugins/hello-world": true
+    "/path/to/m4tice-agent-plugins/m4tice-template": true
   }
 }
 ```
 
 ## Repository Structure
 
-Each subdirectory under `plugins/` is an independent, self-contained Agent Plugin that can be copied, distributed, or installed on its own without referencing files outside its plugin root.
+Each plugin lives in its own self-contained directory at the repository root (`<plugin-name>/`) and is indexed in `.github/plugin/marketplace.json` (VS Code / Copilot CLI) and `.claude-plugin/marketplace.json` (Claude Code).
 
 ```text
 m4tice-agent-plugins/
-├── plugins/                     # Independent Agent Plugin packages
-│   └── hello-world/             # Starter reference plugin
-│       ├── plugin.json          # Required portable manifest
-│       ├── README.md
-│       └── skills/              # Optional Agent Skills
-│           └── greet/
-│               └── SKILL.md
+├── .github/
+│   ├── plugin/
+│   │   └── marketplace.json               # Marketplace catalog for VS Code & Copilot CLI
+│   └── workflows/
+│       └── validate.yml                   # CI workflow (Ruff, pytest, plugin & catalog validation)
+├── .claude-plugin/
+│   └── marketplace.json                   # Marketplace catalog for Claude Code (kept in sync)
+├── m4tice-template/                       # Reference template plugin (agents, skills, scripts, MCP)
+│   ├── plugin.json                        # Required portable manifest (Agent Plugins v1.1.0)
+│   ├── mcp.json                           # Portable MCP server definitions
+│   ├── README.md
+│   ├── scripts/
+│   │   └── local_mcp_server.py
+│   ├── skills/
+│   │   ├── code-review/
+│   │   │   ├── SKILL.md
+│   │   │   ├── references/checklist.md
+│   │   │   └── scripts/check_style.py
+│   │   └── scaffold-module/
+│   │       ├── SKILL.md
+│   │       └── scripts/scaffold.py
+│   └── com.github.copilot/
+│       └── agents/
+│           ├── architect.agent.md
+│           └── reviewer.agent.md
 ├── schemas/
-│   └── 1.1.0/                   # Vendored canonical Agent Plugins JSON Schemas
+│   └── 1.1.0/                             # Vendored canonical Agent Plugins JSON Schemas
 │       ├── plugin.schema.json
 │       ├── mcp.schema.json
 │       └── hooks.schema.json
 ├── scripts/
-│   └── validate_plugins.py      # Offline schema, SKILL.md, and containment validator
+│   └── validate_plugins.py                # Offline schema, SKILL.md, agent, and catalog validator
 ├── tests/
 │   └── test_validate_plugins.py
-├── .github/
-│   └── workflows/
-│       └── validate.yml         # CI workflow (Ruff, pytest, plugin validation)
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── pyproject.toml
@@ -119,14 +134,14 @@ m4tice-agent-plugins/
 
 ## Portable Plugin Layout
 
-Per [Agent Plugins v1.1.0](https://agent-plugins.org/plugin-authors/build-an-agent-plugin), every plugin under `plugins/<plugin-name>/` uses fixed component locations:
+Per [Agent Plugins v1.1.0](https://agent-plugins.org/plugin-authors/build-an-agent-plugin), every plugin directory (`<plugin-name>/`) uses fixed component locations:
 
 - `plugin.json` — Required manifest (`$schema`: `https://agent-plugins.org/schemas/1.1.0/plugin.schema.json`)
 - `skills/<skill-name>/SKILL.md` — Optional [Agent Skills](https://agent-plugins.org/plugin-authors/skills)
 - `mcp.json` — Optional [MCP server configurations](https://agent-plugins.org/plugin-authors/mcp-servers)
 - `hooks.json` — Optional [agent lifecycle hooks](https://agent-plugins.org/plugin-authors/hooks)
 - `assets/icon.png` — Optional portable icon (lowercase `icon.<ext>` directly inside `assets/`)
-- `<reverse.domain.namespace>/` — Optional client-specific [extensions](https://agent-plugins.org/plugin-authors/extensions)
+- `<reverse.domain.namespace>/` — Optional client-specific [extensions](https://agent-plugins.org/plugin-authors/extensions) (e.g. `com.github.copilot/agents/*.agent.md` for VS Code Copilot custom agents)
 
 ## Local Development & Validation
 
@@ -136,7 +151,7 @@ This repository uses [uv](https://docs.astral.sh/uv/) for Python tooling.
 # Install dependencies
 uv sync
 
-# Validate all plugins under plugins/
+# Validate all root-level plugins and marketplace catalogs
 uv run python scripts/validate_plugins.py
 
 # Run linter and validator tests
@@ -146,9 +161,9 @@ uv run pytest
 
 ## Adding a New Plugin
 
-1. Create a new directory `plugins/<plugin-name>/` (lowercase alphanumeric, hyphens, or periods; matching `plugin.json`'s `name`).
-2. Add `plugin.json` targeting `https://agent-plugins.org/schemas/1.1.0/plugin.schema.json`.
-3. Add optional `skills/`, `mcp.json`, `hooks.json`, or `assets/icon.png` as needed.
+1. Copy `m4tice-template/` to `<plugin-name>/` at the repository root (lowercase alphanumeric, hyphens, or periods; matching `plugin.json`'s `name`).
+2. Update `plugin.json` targeting `https://agent-plugins.org/schemas/1.1.0/plugin.schema.json` and trim any unused components.
+3. Register `<plugin-name>` in both `.github/plugin/marketplace.json` and `.claude-plugin/marketplace.json` with `"source": "./<plugin-name>"`.
 4. Run `uv run python scripts/validate_plugins.py` to verify conformance.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed authoring guidelines.
