@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "drive-auditor",
+  "displayName": "Drive Auditor",
+  "version": "0.1.0",
+  "description": "Pure read-only drive and directory storage auditor reporting space occupation, PC/OS relevance, and format/damage safety from filesystem metadata only.",
+  "author": {
+    "name": "m4tice",
+    "url": "https://github.com/m4tice"
+  },
+  "homepage": "https://github.com/m4tice/m4tice-agent-plugins/tree/main/drive-auditor",
+  "repository": "https://github.com/m4tice/m4tice-agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "drive-audit",
+    "storage",
+    "disk-usage",
+    "read-only",
+    "windows",
+    "safety"
+  ]
+}
